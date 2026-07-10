@@ -1,0 +1,2 @@
+RABBITMQ_QUEUE_NOTIFICATION = "notification-queue"
+DEFAULT_REDSHIFT_SCHEMA = "public"

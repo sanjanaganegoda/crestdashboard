@@ -1,0 +1,4 @@
+Flask==2.3.2
+SQLAlchemy==2.0.10
+psycopg2-binary==2.9.6
+boto3==1.28.24

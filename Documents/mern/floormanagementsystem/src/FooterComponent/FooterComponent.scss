@@ -1,0 +1,74 @@
+@use "../styles/tokens" as *;
+
+/* Unique namespace so nothing leaks */
+.pmygFooter-root {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  font-family: $font-body;
+  background: $color-surface;
+  color: $color-text;
+
+  border-top: 2px solid $gold-1;
+  box-shadow: 0 -4px 18px rgba(0,0,0,.04);
+
+  /* Respect iOS safe-area */
+  padding-bottom: max(.6rem, env(safe-area-inset-bottom, 0px));
+  z-index: 50; /* above page content, below nav overlays */
+}
+
+.pmygFooter-inner {
+  /* Tight container so it doesn’t touch edges */
+  width: min(900px, 100%);
+  margin: 0 auto;
+  padding: .6rem 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+
+  /* On mobile: brand and call split lines (your requested behavior earlier),
+     BUT keep them inline on larger screens */
+  @media (max-width: $bp-sm) {
+    flex-wrap: wrap;
+    row-gap: .25rem;
+    column-gap: .45rem;
+  }
+}
+
+.pmygFooter-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.06));
+}
+
+.pmygFooter-line {
+  margin: 0;
+  line-height: 1.25;
+  font-size: .95rem;
+  white-space: nowrap; /* keep each piece tidy */
+
+  &--brand { /* "Powered by Plan My Guest." */
+    font-weight: 400;
+    strong { font-weight: 700; }
+  }
+
+  &--cta { /* "Call +94…" */
+    a {
+      color: $color-text;
+      text-decoration: none;
+      border-bottom: 1px dotted $color-border;
+      &:hover { color: $color-primary; }
+    }
+  }
+}
+
+/* Optional: slightly smaller text on very small phones */
+@media (max-width: 360px) {
+  .pmygFooter-line { font-size: .9rem; }
+}

@@ -1,0 +1,118 @@
+/* ==========================================================================
+   GLOBAL THEME TOKENS  —  Edit this single file to rebrand the entire site
+   ==========================================================================
+
+   HOW TO USE:
+   1) Update the values below (fonts, colors, radii, sizes). Save. Done.
+   2) Make sure your components import tokens like:
+        @use "../styles/tokens" as *;
+   3) Ensure Google Fonts (or your chosen fonts) are loaded in index.html:
+        <link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+   --------------------------------------------------------------------------
+   RENT / CLIENT-BY-CLIENT BRANDING:
+   - For each client, you can either directly change values here,
+     or keep this file unchanged and create a client override file that sets
+     the same variables BEFORE this file is @use’d (because variables here use
+     !default). Easiest for rentals: edit here then deploy.
+   --------------------------------------------------------------------------
+   DO NOT hardcode colors or fonts in components. Always use these tokens.
+   ========================================================================== */
+
+@use "sass:color";
+
+/* --------------------------------------------
+   FONTS — Change here to switch site fonts
+   --------------------------------------------
+   $font-body   : Main body font.
+   $font-script : Script/decorative headings (e.g., names, titles).
+   $font-ui     : UI/button font (defaults to body unless different needed).
+   Make sure these are loaded via <link> in index.html.
+   -------------------------------------------- */
+$font-body:   "Times New Roman", serif !default;
+$font-script: "Great Vibes", cursive !default;
+$font-ui:     $font-body !default;
+
+/* Back-compat alias for older components that use $btn-font */
+$btn-font: $font-ui !default;
+
+/* ------------------------------------------------------
+   CORE BRAND COLORS — Update here to re-theme quickly
+   ------------------------------------------------------
+   Tip: These labels describe common usage across your app.
+   Change once here → all components update.
+   ------------------------------------------------------ */
+/* ---- Brand / UI ---- */
+$color-primary:    #C9A574 !default; // champagne-gold accents (icons, small UI)
+$color-on-primary: #5c3b05c2 !default; // dark text on champagne backgrounds
+$color-text:       #221c01e0 !default; // primary body text
+$color-muted:      #8A7C6A !default; // taupe-y muted labels
+$color-surface:    #ffffff !default; // cards/panels
+$color-background: #ffffff !default; // page bg
+$color-border:     #E9DFC8 !default; // warm, subtle divider
+$color-link:       #8B6B3E !default; // champagne-friendly link color
+$color-ring:       #EAD9B3 !default; // soft focus ring
+
+/* ---- Gold accents (frames/borders) ---- */
+$gold-1: #C9A574 !default; // champagne gold (edge)
+$gold-2: #F2E5C6 !default; // highlight
+$gold-3: #A48354 !default; // shadow
+
+
+/* -----------------------------------------------
+   RADII — buttons, cards, and rounded elements
+   ----------------------------------------------- */
+$radius-sm: 8px !default;
+$radius-md: 12px !default;
+$radius-lg: 16px !default;
+
+/* Specific component radii */
+$btn-radius:  11px !default;       // ButtonComponent radius
+$card-radius: $radius-lg !default; // Card/panel radius
+
+/* ---------------------------------------------------
+   SIZES — shared heights & paddings for UI controls
+   --------------------------------------------------- */
+$h-sm: 2.25rem !default;
+$h-md: 2.75rem !default;
+$h-lg: 3.10rem !default;
+
+$pad-sm: 0 0.9rem !default;
+$pad-md: 0 1.1rem !default;
+$pad-lg: 0 1.3rem !default;
+
+/* -----------------------------------------
+   SHADOWS — elevation styles used sitewide
+   ----------------------------------------- */
+$shadow-soft:     0 8px 24px rgba(0,0,0,.06) !default;
+$shadow-elevated: 0 10px 30px rgba(0,0,0,.12) !default;
+
+/* ---------------------------------------------
+   TRANSITIONS — consistent motion across the UI
+   --------------------------------------------- */
+$ease-std:  .25s ease !default;
+$ease-long: .35s ease !default;
+
+/* -----------------------------------------------------------
+   OPTIONAL BREAKPOINTS — use for consistent media queries
+   ----------------------------------------------------------- */
+$bp-sm: 520px !default;
+$bp-md: 768px !default;
+$bp-lg: 1024px !default;
+$bp-xl: 1280px !default;
+
+/* ========================================================================
+   EXAMPLE: HOW TO REBRAND FOR A NEW CLIENT
+   ------------------------------------------------------------------------
+   1) Replace fonts and colors above with the client’s brand values.
+   2) Ensure new fonts are loaded via <link> in index.html.
+   3) No component edits required — everything updates automatically.
+   ------------------------------------------------------------------------
+   // $font-body:   "Playfair Display", serif !default;
+   // $font-script: "Parisienne", cursive !default;
+   // $color-primary:    #2B6CB0 !default;   // deep blue
+   // $color-on-primary: #ffffff !default;
+   // $gold-1: #e6c200 !default;
+   // $gold-2: #ffec8a !default;
+   // $gold-3: #b99200 !default;
+   ======================================================================== */

@@ -1,0 +1,203 @@
+@use "sass:color";
+@use "../styles/tokens" as *;
+
+/* --------------------------------------------------
+   Login Page (theme + premium card)
+-------------------------------------------------- */
+
+$gold-glow: color.mix($gold-2, #ffffff, 25%);
+$surface-warm: color.mix($color-surface, $gold-2, 10%);
+$border-soft: color.mix($color-border, $gold-1, 45%);
+
+.login {
+  min-height: 100svh;
+  background:
+    radial-gradient(
+      900px 420px at 20% 10%,
+      color.mix($color-background, $gold-2, 12%),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 360px at 80% 80%,
+      color.mix($color-background, $gold-2, 10%),
+      transparent 55%
+    ),
+    $color-background;
+
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  font-family: $font-body;
+  color: $color-text;
+  box-sizing: border-box;
+}
+
+.login__card {
+  width: min(360px, 100%);
+  background: linear-gradient(
+    180deg,
+    $surface-warm 0%,
+    $color-surface 60%,
+    $color-surface 100%
+  );
+  border: 1px solid $border-soft;
+  border-radius: $card-radius;
+  padding: 1.35rem 1.35rem 1.15rem;
+  box-shadow: $shadow-elevated;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle gold accent line */
+.login__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba($gold-glow, 0.45) 40%,
+      rgba($gold-glow, 0.75) 50%,
+      rgba($gold-glow, 0.45) 60%,
+      transparent 100%
+    );
+  opacity: 0.15;
+}
+
+/* Top highlight chip */
+.login__card::after {
+  content: "";
+  position: absolute;
+  top: -90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 180px;
+  background: radial-gradient(
+    closest-side,
+    rgba($gold-glow, 0.55),
+    transparent 70%
+  );
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------
+   Headings
+-------------------------------------------------- */
+
+.login__brand {
+  margin: 0;
+  text-align: center;
+  font-family: $font-script;
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 2.7rem);
+  line-height: 1.05;
+  color: $color-text;
+  letter-spacing: 0.2px;
+}
+
+.login__subtitle {
+  margin: 0.35rem 0 1.05rem;
+  text-align: center;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: $color-muted;
+}
+
+/* --------------------------------------------------
+   Form
+-------------------------------------------------- */
+
+.login__form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.95rem;
+}
+
+.login__label {
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  color: $color-muted;
+}
+
+/* Inputs: softer + premium focus */
+.login__input {
+  height: $h-md;
+  padding: 0 1rem;
+  border-radius: $radius-md;
+  border: 1px solid $border-soft;
+  background: rgba($color-surface, 0.9);
+  color: $color-text;
+  font-size: 1rem;
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgba(#000, 0.02);
+  transition: box-shadow $ease-std, border-color $ease-std, transform $ease-std;
+
+  &::placeholder {
+    color: rgba($color-muted, 0.8);
+    font-weight: 700;
+  }
+
+  &:focus {
+    border-color: color.mix($border-soft, $gold-2, 55%);
+    box-shadow: 0 0 0 4px $color-ring;
+  }
+
+  &:active {
+    transform: translateY(0.5px);
+  }
+}
+
+/* --------------------------------------------------
+   Button (ButtonComponent) — classy gold-tinted CTA
+-------------------------------------------------- */
+
+.login__submit.ui-btn {
+  width: 100%;
+  height: $h-md;
+  font-size: 1rem;
+  font-weight: 900;
+  border-radius: $btn-radius;
+  border: 1px solid color.mix($border-soft, $gold-2, 35%);
+
+  background: linear-gradient(
+    180deg,
+    color.mix($color-surface, $gold-2, 16%),
+    $color-surface 80%
+  );
+
+  color: $color-text;
+  margin-top: 0.25rem;
+  box-shadow: $shadow-soft;
+  transition: transform $ease-std, box-shadow $ease-std, border-color $ease-std;
+
+  &:hover {
+    box-shadow: $shadow-elevated;
+    border-color: color.mix($border-soft, $gold-2, 55%);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0px);
+  }
+}
+
+/* --------------------------------------------------
+   Mobile tweaks
+-------------------------------------------------- */
+
+@media (max-width: $bp-sm) {
+  .login__card {
+    padding: 1.1rem;
+    width: min(340px, 100%);
+  }
+
+  .login__brand {
+    font-size: clamp(1.8rem, 7vw, 2.35rem);
+  }
+}

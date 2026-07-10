@@ -1,0 +1,200 @@
+@use "sass:color";
+@use "../styles/tokens" as *;
+
+/* Uses ONLY global tokens — change once in _tokens.scss to rebrand everywhere */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: $color-surface;
+  border-bottom: 2px solid $gold-1;
+  box-shadow: $shadow-soft;
+  font-family: $font-body;
+  color: $color-text;
+}
+
+.nav__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: .6rem 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: .75rem;
+  align-items: center;
+}
+
+/* Brand */
+.nav__brand {
+  font-family: $font-script;
+  font-size: clamp(1.4rem, 3.6vw, 2rem);
+  color: $color-text;
+  text-decoration: none;
+  line-height: 1;
+
+  span { color: $gold-1; padding: 0 .15rem; }
+
+  &:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px $color-ring;
+    border-radius: $radius-sm;
+  }
+}
+
+.nav__brand--drawer { font-size: 1.6rem; }
+
+/* Desktop links */
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.nav__link {
+  text-decoration: none;
+  color: $color-text;
+  font-size: .98rem;
+  padding: .35rem .2rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color $ease-std, color $ease-std;
+
+  &:hover {
+    color: $color-primary;
+    border-color: $gold-1;
+  }
+
+  &:focus-visible {
+    outline: 0;
+    box-shadow: 0 2px 0 0 $color-ring;
+    border-radius: 2px;
+  }
+}
+
+/* Logout button (desktop) — light/ghost on-theme */
+.nav__logout.ui-btn {
+  height: $h-sm;
+  padding: $pad-sm;
+  font-size: .95rem;
+  border: 2px solid $gold-1;
+  background: $color-surface;
+  color: $color-text;
+
+  &:hover { box-shadow: $shadow-elevated; }
+  &:focus-visible { box-shadow: 0 0 0 3px $color-ring; }
+}
+
+/* Mobile hamburger */
+.nav__burger {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: $gold-1;
+  font-size: 1.6rem;
+  line-height: 0;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px $color-ring;
+    border-radius: $radius-sm;
+  }
+}
+
+/* Mobile overlay + drawer */
+.nav__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity $ease-long;
+  z-index: 999;
+
+  &.is-open { opacity: 1; pointer-events: auto; }
+}
+
+.nav__drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(82vw, 320px);
+  height: 100%;
+  background: $color-surface;
+  border-right: 2px solid $gold-1;
+  box-shadow: 8px 0 24px rgba(0,0,0,.12);
+  transform: translateX(-100%);
+  transition: transform $ease-long;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+
+  &.is-open { transform: translateX(0); }
+}
+
+.nav__drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .8rem 1rem;
+  border-bottom: 1.5px solid rgba($gold-1, .5);
+}
+
+.nav__close.ui-btn {
+  height: $h-sm;
+  padding: $pad-sm;
+  font-size: .92rem;
+  border: 2px solid $gold-1;
+  background: $color-surface;
+  color: $color-text;
+
+  &:focus-visible { box-shadow: 0 0 0 3px $color-ring; }
+}
+
+/* Drawer links */
+.nav__menu {
+  padding: .6rem 1rem 1rem;
+  display: grid;
+  gap: .4rem;
+}
+
+.nav__menuLink {
+  display: block;
+  padding: .6rem .5rem;
+  border-radius: $radius-sm;
+  text-decoration: none;
+  color: $color-text;
+  border: 1.5px solid transparent;
+
+  &:hover {
+    border-color: $gold-1;
+    background: $color-surface;
+    box-shadow: $shadow-soft;
+  }
+
+  &:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px $color-ring;
+  }
+}
+
+.nav__logoutDrawer.ui-btn {
+  margin-top: .6rem;
+  height: $h-md;
+  padding: $pad-md;
+  font-size: .98rem;
+  border: 2px solid $gold-1;
+  background: $color-surface;
+  color: $color-text;
+
+  &:hover { box-shadow: $shadow-elevated; }
+  &:focus-visible { box-shadow: 0 0 0 3px $color-ring; }
+}
+
+/* Prevent body scroll when menu is open */
+body.menu-open { overflow: hidden; }
+
+/* Responsive */
+@media (max-width: $bp-lg) {
+  .nav__links { display: none; }
+  .nav__burger { display: inline-flex; justify-self: end; }
+}

@@ -1,0 +1,355 @@
+/* SearchComponent.scss */
+@use "../styles/tokens" as *;
+@use "sass:color";
+
+/* Theme helpers (aligned with your Seating styles) */
+$soft-warm: color.mix($color-surface, $gold-2, 18%);
+$soft-warm-2: color.mix($color-background, $gold-2, 30%);
+
+.sc-page {
+  min-height: 100vh;
+  background: $color-background;
+  padding: 12px;
+  display: grid;
+  place-items: start center;
+}
+
+.sc-card {
+  width: min(560px, 100%);
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $card-radius;
+  box-shadow: $shadow-soft;
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.sc-header {
+  display: grid;
+  gap: 4px;
+}
+
+.sc-title {
+  font-family: $font-ui;
+  font-weight: 1000;
+  font-size: 1.15rem;
+}
+
+.sc-sub {
+  font-family: $font-ui;
+  font-weight: 900;
+  color: $color-muted;
+  font-size: 0.9rem;
+
+  span {
+    background: $soft-warm;
+    border: 1px solid $color-border;
+    padding: 1px 8px;
+    border-radius: 999px;
+    color: $color-text;
+  }
+}
+
+.sc-error {
+  border: 1px solid rgba(179, 38, 30, 0.35);
+  background: rgba(179, 38, 30, 0.12);
+  color: #b3261e;
+  border-radius: $radius-lg;
+  padding: 10px;
+  font-family: $font-ui;
+  font-weight: 1000;
+}
+
+.sc-form {
+  display: grid;
+  gap: 10px;
+}
+
+.sc-label {
+  display: grid;
+  gap: 6px;
+  font-family: $font-ui;
+  font-weight: 1000;
+  font-size: 0.92rem;
+  color: $color-text;
+}
+
+.sc-input {
+  height: $h-md;
+  padding: 0 12px;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  color: $color-text;
+  font-family: $font-ui;
+  font-weight: 900;
+  box-shadow: $shadow-soft;
+  outline: none;
+
+  &:focus {
+    border-color: $color-primary;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.sc-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+
+  @media (min-width: $bp-sm) {
+    grid-template-columns: auto auto;
+    justify-content: end;
+  }
+}
+
+.sc-btn {
+  height: $h-md;
+  width: 100%;
+  padding: $pad-md;
+  border-radius: $btn-radius;
+  border: 1px solid $color-border;
+  background: $color-primary;
+  color: $color-on-primary;
+  font-family: $font-ui;
+  font-weight: 900;
+  box-shadow: $shadow-soft;
+  cursor: pointer;
+  transition: transform $ease-std;
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  @media (min-width: $bp-sm) {
+    width: auto;
+  }
+}
+
+.sc-btnSecondary {
+  background: $color-surface;
+  color: $color-text;
+}
+
+.sc-results {
+  border-top: 1px solid $color-border;
+  padding-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.sc-hint {
+  font-family: $font-ui;
+  font-weight: 900;
+  color: $color-muted;
+  background: $soft-warm-2;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: 10px;
+}
+
+.sc-notFound {
+  font-family: $font-ui;
+  font-weight: 1000;
+  color: $color-text;
+  background: $soft-warm;
+  border: 1px dashed $color-border;
+  border-radius: $radius-lg;
+  padding: 12px;
+
+  b {
+    word-break: break-word;
+  }
+}
+
+/* ✅ NEW: results header + list spacing (NO UI changes, just spacing for multiple cards) */
+.sc-resultsHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sc-resultsCount {
+  font-family: $font-ui;
+  font-weight: 1000;
+  color: $color-text;
+}
+
+.sc-resultsList {
+  display: grid;
+  gap: 12px;
+}
+
+/* Result card */
+.sc-resultCard {
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-surface;
+  box-shadow: $shadow-soft;
+  overflow: hidden;
+}
+
+.sc-resultTop {
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.sc-badgeRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sc-rankBadge {
+  font-family: $font-ui;
+  font-weight: 1000;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.75);
+  color: $color-text;
+}
+
+.sc-seatBadge {
+  font-family: $font-ui;
+  font-weight: 1000;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  color: $color-text;
+}
+
+.sc-name {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 900;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  word-break: break-word;
+}
+
+.sc-metaRow {
+  display: grid;
+  gap: 8px;
+
+  @media (min-width: 420px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sc-metaItem {
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background: $soft-warm-2;
+  padding: 10px;
+  display: grid;
+  gap: 2px;
+}
+
+.sc-metaLabel {
+  font-family: $font-ui;
+  font-weight: 1000;
+  color: $color-muted;
+  font-size: 0.78rem;
+}
+
+.sc-metaValue {
+  font-family: $font-ui;
+  font-weight: 1000;
+  color: $color-text;
+  font-size: 0.95rem;
+}
+
+.sc-note {
+  font-family: $font-ui;
+  font-weight: 1000;
+  color: $color-muted;
+  font-size: 0.9rem;
+  border-left: 4px solid $color-primary;
+  padding-left: 10px;
+}
+
+.sc-foot {
+  border-top: 1px solid $color-border;
+  padding-top: 10px;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.sc-footLabel {
+  font-family: $font-ui;
+  font-weight: 1000;
+  color: $color-muted;
+  font-size: 0.8rem;
+}
+
+.sc-footValue {
+  font-family: $font-ui;
+  font-weight: 1000;
+  color: $color-text;
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+.slc-optional {
+  font-size: 0.85em;
+  opacity: 0.75;
+  font-weight: 900;
+}
+
+/* --------------------------------------------------
+   Rank Colors (same classes as seating)
+-------------------------------------------------- */
+
+.rank-colrej {
+  background: #046ed2;
+}
+
+.rank-majgen {
+  background: #cfe9ff;
+}
+.rank-brig {
+  background: #fff3cf;
+}
+.rank-col {
+  background: #e3e3e3;
+}
+.rank-ltcol {
+  background: #f3ead9;
+}
+.rank-maj {
+  background: #d9f5d9;
+}
+.rank-capt {
+  background: #cfd8ff;
+}
+.rank-lt {
+  background: #fff59d;
+}
+.rank-spouse {
+  background: #e2c3a6;
+}
+.rank-kids {
+  background: #ffd1e6;
+}
+.rank-default {
+  background: $color-surface;
+}
