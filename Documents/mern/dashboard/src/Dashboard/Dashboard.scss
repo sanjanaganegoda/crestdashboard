@@ -1,0 +1,651 @@
+// Dashboard.scss
+// UI styling + Recharts typography polish
+// Colors come from tokens (single theme source)
+
+@use "../styles/tokens" as *;
+
+/**
+ * keep everything inside home-shell background
+ * - prevent horizontal overflow (filters/grid)
+ */
+.home-shell {
+  padding: 18px;
+  max-width: 1520px;
+  margin: 0 auto;
+  color: $color-text;
+  background: $color-background;
+  min-height: 100vh;
+
+  overflow-x: hidden;
+  box-sizing: border-box;
+  padding-bottom: 42px;
+}
+
+// ---------- Header ----------
+.dash-header {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba($color-primary, 0.14),
+    rgba($color-secondary, 0.12),
+    rgba($color-accent, 0.10)
+  );
+  border: 1px solid rgba($color-primary, 0.18);
+  box-shadow: $shadow-soft;
+
+  h2 {
+    font-size: 22px;
+    margin: 0;
+    letter-spacing: 0.2px;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: $color-muted;
+    font-size: 13px;
+
+    b {
+      color: $color-text;
+      font-weight: 900;
+    }
+  }
+}
+
+.dash-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+// ---------- Buttons ----------
+.btn {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: $btn-radius;
+  border: 1px solid rgba($color-primary, 0.25);
+  background: linear-gradient(135deg, rgba($color-primary, 0.12), rgba($color-secondary, 0.08));
+  color: $color-text;
+  cursor: pointer;
+  font-weight: 900;
+  font-size: 13px;
+  transition: transform $ease-std, box-shadow $ease-std, background $ease-std;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba($color-primary, 0.14);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.btn-ghost {
+  background: #ffffff;
+  border: 1px solid $color-border;
+
+  &:hover {
+    @include ring($color-primary);
+    box-shadow: $shadow-soft;
+  }
+}
+
+.btn-reset {
+  background: #ffffff;
+  border: 1px solid rgba($color-primary, 0.22);
+
+  &:hover {
+    @include ring($color-primary);
+    box-shadow: $shadow-soft;
+  }
+}
+
+// ---------- Error ----------
+.error-banner {
+  margin: 10px 0 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba($color-danger, 0.25);
+  background: rgba($color-danger, 0.08);
+  color: rgba($color-text, 0.92);
+  font-size: 13px;
+  box-shadow: $shadow-soft;
+}
+
+// ---------- Tabs ----------
+.sheet-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 14px;
+}
+
+.tab {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid $color-border;
+  background: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 900;
+  color: rgba($color-text, 0.92);
+  transition: transform $ease-std, box-shadow $ease-std, background $ease-std, border $ease-std;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: $shadow-soft;
+    border-color: rgba($color-primary, 0.22);
+  }
+
+  &.active {
+    border-color: rgba($color-primary, 0.35);
+    background: linear-gradient(135deg, rgba($color-primary, 0.14), rgba($color-secondary, 0.10));
+    @include ring($color-primary);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.tab-count {
+  opacity: 0.65;
+  font-weight: 900;
+}
+
+// ---------- Filters ----------
+/**
+ * ✅ FIX: filters should NEVER overflow the home-shell.
+ * auto-fit + minmax avoids forced overflow
+ */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  label {
+    font-size: 12px;
+    color: $color-muted;
+    font-weight: 800;
+  }
+
+  select,
+  input {
+    height: 38px;
+    border-radius: 12px;
+    border: 1px solid $color-border;
+    padding: 0 10px;
+    background: #ffffff;
+    outline: none;
+    transition: box-shadow $ease-std, border $ease-std, transform $ease-std;
+
+    min-width: 0;
+    width: 100%;
+
+    &:focus {
+      border-color: rgba($color-primary, 0.42);
+      @include ring($color-primary);
+      transform: translateY(-1px);
+    }
+
+    &:disabled {
+      opacity: 0.65;
+      background: rgba(255, 255, 255, 0.65);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+  }
+}
+
+/**
+ * ✅ Date range: shorter pickers + no overlap
+ */
+.date-range {
+  grid-column: span 2;
+
+  @media (max-width: 720px) {
+    grid-column: span 1;
+  }
+
+  .date-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .date-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .date-caption {
+    font-size: 11px;
+    color: rgba($color-text, 0.60);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  // ✅ make the date inputs shorter so they don't overlap
+  input[type="date"] {
+    width: 160px;
+    max-width: 160px;
+
+    @media (max-width: 520px) {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  .btn-reset {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 0 14px;
+    border-radius: $btn-radius;
+    height: 38px;
+  }
+
+  .date-hint {
+    margin-top: 6px;
+    font-size: 12px;
+    color: rgba($color-text, 0.60);
+    font-weight: 700;
+
+    b {
+      color: rgba($color-text, 0.86);
+      font-weight: 900;
+    }
+  }
+}
+
+// ---------- EMPTY STATE ----------
+.empty-state {
+  margin: 40px 0;
+  padding: 28px 20px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.55);
+  background: #ffffff;
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+// ---------- KPI Cards ----------
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kpi {
+  padding: 14px 14px;
+  border-radius: 18px;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  box-shadow: $shadow-soft;
+  position: relative;
+  overflow: hidden;
+  transition: transform $ease-long, box-shadow $ease-long;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-elevated;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 6px;
+    width: 100%;
+    background: linear-gradient(90deg, $color-primary, $color-secondary, $color-accent);
+  }
+
+  .kpi-label {
+    font-size: 12px;
+    color: $color-muted;
+    margin-bottom: 8px;
+    font-weight: 900;
+  }
+
+  .kpi-value {
+    font-size: 20px;
+    font-weight: 1000;
+    letter-spacing: 0.2px;
+
+    // long values (Top Destination etc.)
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kpi-hint {
+    margin-top: 6px;
+    font-size: 12px;
+    color: rgba($color-text, 0.55);
+    font-weight: 700;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Colored top stripes for first 10 KPI cards */
+.kpis .kpi:nth-child(1)::before {
+  background: linear-gradient(90deg, $color-primary, $color-accent);
+}
+.kpis .kpi:nth-child(2)::before {
+  background: linear-gradient(90deg, $color-success, $color-accent);
+}
+.kpis .kpi:nth-child(3)::before {
+  background: linear-gradient(90deg, $color-warning, $color-accent);
+}
+.kpis .kpi:nth-child(4)::before {
+  background: linear-gradient(90deg, $color-danger, $color-warning);
+}
+.kpis .kpi:nth-child(5)::before {
+  background: linear-gradient(90deg, $color-secondary, $color-primary);
+}
+.kpis .kpi:nth-child(6)::before {
+  background: linear-gradient(90deg, $color-accent, $color-primary);
+}
+.kpis .kpi:nth-child(7)::before {
+  background: linear-gradient(90deg, $color-secondary, $color-accent);
+}
+.kpis .kpi:nth-child(8)::before {
+  background: linear-gradient(90deg, $color-primary, $color-secondary);
+}
+.kpis .kpi:nth-child(9)::before {
+  background: linear-gradient(90deg, $color-warning, $color-secondary);
+}
+.kpis .kpi:nth-child(10)::before {
+  background: linear-gradient(90deg, $color-success, $color-primary);
+}
+
+// ---------- Panels ----------
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  border-radius: $card-radius;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  overflow: hidden;
+  box-shadow: $shadow-soft;
+  transition: transform $ease-long, box-shadow $ease-long;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-elevated;
+  }
+
+  &.wide {
+    grid-column: span 2;
+
+    @media (max-width: 720px) {
+      grid-column: span 1;
+    }
+  }
+
+  .panel-title {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    font-weight: 950;
+    font-size: 13px;
+    background: linear-gradient(135deg, rgba($color-primary, 0.10), rgba($color-secondary, 0.07));
+  }
+
+  .panel-body {
+    padding: 10px 12px;
+    min-width: 0;
+  }
+}
+
+.month-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba($color-text, 0.62);
+  font-weight: 700;
+
+  b {
+    color: rgba($color-text, 0.88);
+    font-weight: 900;
+  }
+}
+
+// ---------- Recharts typography / polish ----------
+.recharts-wrapper {
+  filter: saturate(1.08) contrast(1.02);
+}
+
+.recharts-legend-wrapper {
+  font-weight: 500;
+  color: rgba($color-text, 0.80);
+}
+
+.legend-item {
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  color: rgba($color-text, 0.82);
+}
+
+.recharts-pie-label-text {
+  font-weight: 500;
+  fill: rgba($color-text, 0.78);
+}
+
+.recharts-cartesian-axis-tick-value {
+  font-weight: 500;
+  fill: rgba($color-text, 0.70);
+}
+
+.recharts-tooltip-wrapper {
+  .recharts-default-tooltip {
+    border-radius: 12px !important;
+    border: 1px solid rgba($color-primary, 0.18) !important;
+    box-shadow: $shadow-soft !important;
+  }
+}
+
+.recharts-pie-sector {
+  stroke: #ffffff;
+  stroke-width: 2px;
+}
+
+// ---------- Customer panel layout ----------
+.customer-chart {
+  min-width: 0;
+}
+
+.customer-top {
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: 10px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.customer-side {
+  min-width: 0;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  padding: 10px;
+  background: rgba(15, 23, 42, 0.02);
+}
+
+.customer-search-label {
+  font-size: 12px;
+  font-weight: 900;
+  color: $color-muted;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.customer-search-input {
+  width: 100%;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid $color-border;
+  padding: 0 10px;
+  background: #ffffff;
+  outline: none;
+  transition: box-shadow $ease-std, border $ease-std, transform $ease-std;
+
+  &:focus {
+    border-color: rgba($color-primary, 0.42);
+    @include ring($color-primary);
+    transform: translateY(-1px);
+  }
+}
+
+.customer-search-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba($color-text, 0.55);
+  font-weight: 700;
+}
+
+.customer-table-wrap {
+  margin-top: 10px;
+  max-height: 360px;
+  overflow: auto;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.customer-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    z-index: 1;
+    text-align: left;
+    padding: 8px 8px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.10);
+    font-weight: 950;
+    color: rgba(15, 23, 42, 0.82);
+  }
+
+  tbody td {
+    padding: 8px 8px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    color: rgba(15, 23, 42, 0.80);
+  }
+}
+
+.customer-name {
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.92);
+}
+
+.customer-empty {
+  padding: 10px;
+  color: rgba(15, 23, 42, 0.55);
+  font-weight: 800;
+}
+
+.customer-table-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.55);
+  font-weight: 700;
+}
+
+
+.dashboard-main-tabs {
+  max-width: 1520px;
+  margin: 18px auto 0;
+  padding: 0 18px;
+}
+
+// ---------- Main Dashboard Tabs ----------
+.dashboard-main-tabs {
+  margin: 16px 0 18px;
+  padding: 0;
+}
+
+.dashboard-main-tabs .tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dashboard-main-tabs .tab-count {
+  opacity: 0.65;
+  font-weight: 900;
+}
+
+.dashboard-component-content {
+  margin-top: 4px;
+}
+
+.dashboard-component-content > .home-shell {
+  padding: 0;
+  max-width: 100%;
+  min-height: auto;
+  background: transparent;
+}
+
+.dashboard-component-content .dash-header {
+  display: none;
+}
+
+.dashboard-component-content .sheet-tabs:not(.dashboard-main-tabs) {
+  display: none;
+}

@@ -1,0 +1,289 @@
+@use "../styles/tokens" as *;
+
+/* ==========================================================
+   ALL INQUIRIES PAGE
+   ========================================================== */
+
+.allInqShell {
+  padding: 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ==========================================================
+   TOP BAR
+   ========================================================== */
+
+.allInq__topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.allInq__backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  height: $h-md;
+  padding: 0 14px;
+
+  border-radius: $btn-radius;
+  border: 1px solid $color-border;
+  background: $color-surface;
+
+  color: $color-text;
+  font-family: $font-ui;
+  font-weight: 900;
+  font-size: 13px;
+
+  cursor: pointer;
+  transition: all $ease-std;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: $shadow-soft;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.allInq__title {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 950;
+  color: $color-text;
+}
+
+.allInq__sub {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: $color-muted;
+}
+
+/* ==========================================================
+   SEARCH
+   ========================================================== */
+
+.allInq__searchRow {
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.allInq__searchInput {
+  width: 100%;
+  max-width: 420px;
+
+  height: $h-md;
+  padding: 0 12px;
+
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  background: #fff;
+
+  font-family: $font-ui;
+  font-size: 13px;
+
+  transition: border-color $ease-std, box-shadow $ease-std;
+
+  &:focus {
+    outline: none;
+    border-color: rgba($color-primary, 0.5);
+    box-shadow: 0 0 0 3px rgba($color-ring, 0.4);
+  }
+}
+
+/* ==========================================================
+   FILTERS
+   ========================================================== */
+
+.allInq__filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.allInq__filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.allInq__filter label {
+  font-size: 12px;
+  font-weight: 900;
+  color: $color-muted;
+}
+
+.allInq__control {
+  width: 100%;
+  min-width: 0;
+  height: $h-md;
+
+  padding: 0 10px;
+
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  background: #fff;
+
+  font-family: $font-ui;
+  font-size: 13px;
+
+  transition: border-color $ease-std, box-shadow $ease-std;
+
+  &:focus {
+    outline: none;
+    border-color: rgba($color-primary, 0.5);
+    box-shadow: 0 0 0 3px rgba($color-ring, 0.4);
+  }
+}
+
+/* ✅ NEW: Date range layout */
+.allInq__filter--date {
+  grid-column: span 2;
+
+  @media (max-width: 680px) {
+    grid-column: span 1;
+  }
+}
+
+.allInq__dateRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.allInq__dateInput {
+  max-width: 260px;
+}
+
+.allInq__dateSep {
+  font-size: 12px;
+  font-weight: 900;
+  color: $color-muted;
+  user-select: none;
+}
+
+/* ==========================================================
+   TABLE
+   ========================================================== */
+
+.allInq__tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  box-shadow: $shadow-soft;
+}
+
+.allInq__table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+}
+
+.allInq__table thead {
+  background: rgba($color-primary, 0.05);
+}
+
+.allInq__table th {
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 950;
+  text-align: left;
+  color: rgba($color-text, 0.75);
+  border-bottom: 1px solid rgba($color-border, 0.7);
+}
+
+.allInq__table td {
+  padding: 12px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba($color-border, 0.6);
+  white-space: nowrap;
+}
+
+.allInq__table tr:hover {
+  background: rgba($color-primary, 0.04);
+}
+
+/* Inquiry ID hyperlink */
+
+.allInq__link {
+  color: $color-primary;
+  font-weight: 900;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+/* ==========================================================
+   PAGINATION
+   ========================================================== */
+
+.allInq__pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.allInq__pageInfo {
+  font-weight: 900;
+  font-size: 13px;
+  color: rgba($color-text, 0.7);
+}
+
+/* ==========================================================
+   NOTICE / ERROR
+   ========================================================== */
+
+.allInq__notice {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  font-size: 13px;
+  font-weight: 900;
+
+  &.ok {
+    border-color: rgba($color-success, 0.4);
+    background: rgba($color-success, 0.08);
+  }
+
+  &.bad {
+    border-color: rgba($color-danger, 0.4);
+    background: rgba($color-danger, 0.08);
+  }
+}
+
+/* ==========================================================
+   EMPTY STATE
+   ========================================================== */
+
+.allInq__empty {
+  margin-top: 20px;
+  text-align: center;
+  font-weight: 900;
+  color: $color-muted;
+}

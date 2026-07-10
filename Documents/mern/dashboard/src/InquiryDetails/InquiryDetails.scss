@@ -1,0 +1,323 @@
+/* src/InquiryDetails/InquiryDetails.scss */
+@use "../styles/tokens" as *;
+
+.inqDetailsShell {
+  background: $color-background;
+  color: $color-text;
+  min-height: 100vh;
+  overflow-x: hidden;
+  box-sizing: border-box;
+
+  width: 90vw;
+  max-width: 1520px;
+  margin: 0 auto;
+
+  padding: 18px 0 44px;
+}
+
+/* ---------- Top bar ---------- */
+.inqDetails__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.inqDetails__backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: $h-md;
+  padding: $pad-md;
+  border-radius: $btn-radius;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  color: $color-text;
+  font-family: $font-ui;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform $ease-std, box-shadow $ease-std;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: $shadow-soft;
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+}
+
+.inqDetails__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* shared buttons (Edit / Add Quote / Save) */
+.inqDetails__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: $h-md;
+  padding: $pad-md;
+  border-radius: $btn-radius;
+  border: 1px solid $color-border;
+  font-family: $font-ui;
+  font-weight: 950;
+  cursor: pointer;
+  transition: transform $ease-std, box-shadow $ease-std, background $ease-std;
+  user-select: none;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: $shadow-soft;
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  &.ghost {
+    background: $color-surface;
+    color: $color-text;
+  }
+
+  &.solid {
+    background: $color-primary;
+    color: #fff;
+    border-color: rgba($color-primary, 0.35);
+  }
+
+  svg {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Title/subtitle used by JS ---------- */
+.inqDetails__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 950;
+  letter-spacing: 0.2px;
+}
+
+.inqDetails__sub {
+  margin: 6px 0 0;
+  color: $color-muted;
+  font-size: 13px;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Notice ---------- */
+.inqDetails__notice {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  background: rgba($color-surface, 0.9);
+  box-shadow: $shadow-soft;
+  font-size: 13px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+
+  &.ok {
+    border-color: rgba($color-success, 0.35);
+    background: rgba($color-success, 0.10);
+  }
+
+  &.bad {
+    border-color: rgba($color-danger, 0.35);
+    background: rgba($color-danger, 0.08);
+  }
+}
+
+/* ---------- Card ---------- */
+.inqDetails__card {
+  margin-top: 12px;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $card-radius;
+  box-shadow: $shadow-soft;
+  padding: 14px;
+  min-width: 0;
+}
+
+.inqDetails__empty {
+  padding: 18px 6px;
+  color: $color-muted;
+  font-weight: 900;
+}
+
+/* Grid for Info rows */
+.inqDetails__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 10px 14px;
+  min-width: 0;
+
+  @media (max-width: 650px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inqDetails__row {
+  border: 1px solid rgba($color-primary, 0.12);
+  background: rgba($color-primary, 0.04);
+  border-radius: $radius-lg;
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.inqDetails__label {
+  font-size: 12px;
+  font-weight: 950;
+  color: $color-muted;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.inqDetails__value {
+  font-size: 13px;
+  font-weight: 750;
+  color: rgba($color-text, 0.92);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Inputs used inside InfoRow */
+.inqDetails__control {
+  width: 100%;
+  height: $h-md;
+  padding: 10px 12px;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  background: rgba($color-surface, 0.95);
+  color: $color-text;
+  font-family: $font-ui;
+  font-weight: 850;
+  outline: none;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: rgba($color-primary, 0.5);
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+  }
+}
+
+.inqDetails__textarea {
+  height: auto;
+  min-height: 110px;
+  resize: vertical;
+  padding-top: 10px;
+}
+
+/* Save row below grid */
+.inqDetails__saveRow {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- Modal (Add Quote) ---------- */
+.inqDetails__modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+}
+
+.inqDetails__modal {
+  width: min(560px, 96vw);
+  background: $color-surface;
+  border: 1px solid rgba($color-border, 0.9);
+  border-radius: $card-radius;
+  box-shadow: $shadow-soft;
+  overflow: hidden;
+}
+
+.inqDetails__modalHead {
+  padding: 14px 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba($color-border, 0.8);
+}
+
+.inqDetails__modalTitle {
+  font-size: 16px;
+  font-weight: 950;
+  margin: 0;
+}
+
+.inqDetails__modalSub {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: $color-muted;
+}
+
+.inqDetails__iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid $color-border;
+  background: rgba($color-surface, 0.95);
+  cursor: pointer;
+  transition: transform $ease-std, box-shadow $ease-std;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: $shadow-soft;
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  svg {
+    font-size: 18px;
+  }
+}
+
+.inqDetails__modalBody {
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.inqDetails__field {
+  display: grid;
+  gap: 6px;
+
+  label {
+    font-size: 12px;
+    font-weight: 950;
+    color: $color-muted;
+  }
+}
+
+.inqDetails__modalFoot {
+  padding: 12px 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid rgba($color-border, 0.8);
+}

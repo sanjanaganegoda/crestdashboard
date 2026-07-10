@@ -1,0 +1,89 @@
+@use "../styles/tokens" as *;  // ✅ from src/ButtonComponent to src/styles
+
+@mixin focus-ring {
+  outline: 0;
+  box-shadow: 0 0 0 4px $color-ring;
+}
+
+@mixin btn-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  font: 600 .95rem/1.2 $btn-font;
+  border-radius: $btn-radius;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  transition:
+    transform .06s ease,
+    opacity .2s ease,
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+  color: $color-text;
+  background: transparent;
+
+  &:active { transform: translateY(1px); }
+  &:focus-visible { @include focus-ring; }
+}
+
+.ui-btn {
+  @include btn-reset;
+
+  &--sm { height: $h-sm; padding: $pad-sm; font-size: .9rem; }
+  &--md { height: $h-md; padding: $pad-md; }
+  &--lg { height: $h-lg; padding: $pad-lg; font-size: 1.05rem; }
+
+  &--primary {
+    background: $color-primary;
+    color: $color-on-primary;
+
+    &:hover { opacity: .95; }
+  }
+
+  &--outline {
+    background: #fff;
+    border-color: $color-border;
+
+    &:hover { background: $color-surface; }
+  }
+
+  &--ghost {
+    background: transparent;
+
+    &:hover { background: $color-surface; }
+  }
+
+  &--link {
+    background: transparent;
+    color: $color-link;
+    border: 0;
+    padding: 0;
+    height: auto;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  &--disabled {
+    opacity: .6;
+    cursor: not-allowed;
+  }
+
+  &__label { display: inline-block; }
+  &__icon { display: inline-flex; }
+  &__icon--left { margin-right: .25rem; }
+  &__icon--right { margin-left: .25rem; }
+
+  &__spinner {
+    width: 1rem; height: 1rem;
+    border: .15rem solid $color-muted;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: ui-spin .8s linear infinite;
+  }
+}
+
+@keyframes ui-spin { to { transform: rotate(360deg); } }

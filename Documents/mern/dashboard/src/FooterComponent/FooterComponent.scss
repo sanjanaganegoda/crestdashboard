@@ -1,0 +1,71 @@
+@use "../styles/tokens" as *;
+
+/* Unique namespace so nothing leaks */
+.appFooter-root {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  font-family: $font-ui;
+  background: $color-surface;
+  color: $color-text;
+
+  border-top: 1px solid $color-border;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.04);
+
+  /* Respect iOS safe-area */
+  padding-bottom: max(.6rem, env(safe-area-inset-bottom, 0px));
+  z-index: 50; /* above page content, below nav overlays */
+}
+
+.appFooter-inner {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: .65rem 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+
+  @media (max-width: $bp-sm) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .25rem;
+  }
+}
+
+.appFooter-line {
+  margin: 0;
+  line-height: 1.25;
+  font-size: 0.92rem;
+
+  &--brand {
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .4rem;
+  }
+
+  &--meta {
+    font-weight: 800;
+  }
+}
+
+.appFooter-dot {
+  opacity: 0.6;
+}
+
+.appFooter-muted {
+  color: rgba($color-text, 0.65);
+  font-weight: 850;
+}
+
+/* Optional: slightly smaller text on very small phones */
+@media (max-width: 360px) {
+  .appFooter-line {
+    font-size: 0.88rem;
+  }
+}

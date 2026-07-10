@@ -1,0 +1,85 @@
+@use "sass:color";
+@use "../styles/tokens" as *;
+
+/* Uses ONLY global tokens — change once in _tokens.scss to rebrand everywhere */
+.login {
+  min-height: 100svh;
+  background: $color-background;         /* no background image */
+  display: grid;
+  place-items: center;                   /* center the card */
+  padding: 1rem;
+  font-family: $font-body;
+  color: $color-text;
+  box-sizing: border-box;
+}
+
+.login__card {
+  width: min(320px, 100%);
+  background: $color-surface;
+  border: 2px solid $gold-1;             /* thin gold edge */
+  border-radius: $card-radius;
+  padding: 1.25rem 1.25rem 1.1rem;
+  box-shadow: $shadow-soft;
+}
+
+/* Headings */
+.login__brand {
+  margin: 0;
+  text-align: center;
+  font-family: $font-script;
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 2.6rem);
+  line-height: 1.1;
+  color: $color-text;
+}
+
+.login__subtitle {
+  margin: .2rem 0 1rem;
+  text-align: center;
+  font-size: 1rem;
+  color: $color-muted;
+}
+
+/* Form */
+.login__form {
+  display: grid;
+  gap: .7rem;
+}
+
+.login__label {
+  font-size: .95rem;
+  color: $color-muted;
+}
+
+.login__input {
+  height: $h-md;
+  padding: 0 1rem;                       /* could also use $pad-md */
+  border-radius: $radius-md;
+  border: 2px solid $gold-1;             /* gold outline */
+  background: $color-surface;
+  color: $color-text;
+  font-size: 1rem;
+  outline: none;
+
+  &::placeholder { color: rgba($color-muted, .85); }
+  &:focus { box-shadow: 0 0 0 3px $color-ring; }
+}
+
+/* ButtonComponent — scoped tweak */
+.login__submit.ui-btn {
+  width: 100%;
+  height: $h-md;
+  font-size: 1rem;
+  border: 2px solid $gold-1;
+  background: $color-surface;
+  color: $color-text;
+  margin-top: .2rem;
+  box-shadow: $shadow-soft;
+
+  &:hover { box-shadow: $shadow-elevated; }
+}
+
+/* Mobile */
+@media (max-width: $bp-sm) {
+  .login__card { padding: 1rem; }
+}
